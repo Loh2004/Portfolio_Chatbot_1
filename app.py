@@ -147,7 +147,65 @@ gmail_icon_b64 = _load_clean_icon_b64(("gmai.jpg", "gmail.jpg", "gmail.png", "gm
 phone_icon_b64 = _load_clean_icon_b64(("phone.jpeg", "phone.jpg", "phone.png"), clear_inner_white=False)
 location_icon_b64 = _load_clean_icon_b64(("location.jpeg", "location.jpg", "location.png"), clear_inner_white=True)
 resume_preview_b64, _ = _load_b64(("resume_preview.png",))
+@st.cache_data(show_spinner=False)
+def _load_resume_hotspots(pdf_name: str) -> list[dict]:
+    """Extracts exact percentage link hotspots from the resume PDF (with verified fallback coordinates)."""
+    fallback = [
+        {"uri": "tel:+918547111656", "title": "Call +91 8547111656", "left": 14.0, "top": 7.8, "width": 12.8, "height": 1.7, "external": False},
+        {"uri": "mailto:crlohithsankar@gmail.com", "title": "Email crlohithsankar@gmail.com", "left": 28.0, "top": 7.8, "width": 19.1, "height": 1.7, "external": False},
+        {"uri": "https://www.linkedin.com/in/lohith-sankar-s-676043285", "title": "Open LinkedIn Profile", "left": 48.3, "top": 7.8, "width": 21.4, "height": 1.7, "external": True},
+        {"uri": "https://github.com/Loh2004", "title": "Open GitHub Profile", "left": 70.9, "top": 7.8, "width": 15.2, "height": 1.7, "external": True},
+        {"uri": "https://lohithportfoliobotai.streamlit.app/", "title": "Open Live AI Portfolio", "left": 49.0, "top": 9.25, "width": 22.4, "height": 1.75, "external": True},
+    ]
+    p = BASE_DIR / pdf_name
+    if not p.exists():
+        return fallback
+    try:
+        from pypdf import PdfReader
+
+        reader = PdfReader(str(p))
+        if not reader.pages:
+            return fallback
+        page = reader.pages[0]
+        w = float(page.mediabox.width)
+        h = float(page.mediabox.height)
+        items = []
+        for ann in page.annotations or []:
+            obj = ann.get_object()
+            uri = (obj.get("/A") or {}).get("/URI")
+            rect = obj.get("/Rect")
+            if not uri or not rect:
+                continue
+            x1, y1, x2, y2 = [float(v) for v in rect]
+            label = uri
+            if "linkedin.com" in uri:
+                label = "Open LinkedIn Profile"
+            elif "github.com" in uri:
+                label = "Open GitHub Profile"
+            elif uri.startswith("mailto:"):
+                label = f"Email {uri.replace('mailto:', '')}"
+            elif uri.startswith("tel:"):
+                label = f"Call {uri.replace('tel:', '')}"
+            elif "streamlit.app" in uri:
+                label = "Open Live AI Portfolio"
+            items.append(
+                {
+                    "uri": str(uri),
+                    "title": label,
+                    "left": max(0.0, (x1 / w) * 100 - 0.25),
+                    "top": max(0.0, ((h - y2) / h) * 100 - 0.20),
+                    "width": ((x2 - x1) / w) * 100 + 0.50,
+                    "height": ((y2 - y1) / h) * 100 + 0.40,
+                    "external": str(uri).startswith("http"),
+                }
+            )
+        return items or fallback
+    except Exception:
+        return fallback
+
+
 resume_bytes, resume_b64, resume_filename = _load_resume_bytes()
+resume_hotspots = _load_resume_hotspots(resume_filename)
 
 # ------------------------------------------------------------------
 # SESSION STATE
@@ -1059,7 +1117,7 @@ header[data-testid="stHeader"] {{
     line-height: 1.45;
 }}
 
-/* Resume Frame */
+/* Resume Frame & Interactive Link Hotspots */
 .resume-frame {{
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -1068,12 +1126,34 @@ header[data-testid="stHeader"] {{
     box-shadow: var(--shadow);
 }}
 
+.resume-stage {{
+    position: relative;
+    width: 100%;
+    line-height: 0;
+}}
+
 .resume-img {{
     width: 100%;
     height: auto;
     border-radius: 10px;
     display: block;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+}}
+
+.resume-hotspot {{
+    position: absolute;
+    display: block;
+    border-radius: 5px;
+    cursor: pointer;
+    background: transparent;
+    border: 1.5px solid transparent;
+    transition: background 0.16s ease, border-color 0.16s ease;
+    z-index: 4;
+}}
+
+.resume-hotspot:hover {{
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(2, 132, 199, 0.72);
 }}
 
 /* ----------------------------------------------------------------
@@ -1901,7 +1981,7 @@ with right_col:
                 <div class="section-head fade-in">
                     <div class="section-kicker">OFFICIAL DOCUMENT &middot; DECEMBER 2026</div>
                     <h2 class="section-title">Official Resume</h2>
-                    <p class="section-desc">Latest 1-page A4 resume featuring KELTRON SWG (AI) apprenticeship and ASAP Kerala &times; IISER TVM A+ certification.</p>
+                    <p class="section-desc">Latest 1-page A4 resume featuring KELTRON SWG (AI) apprenticeship and ASAP Kerala &times; IISER TVM A+ certification — click any link directly on the page or download the interactive PDF.</p>
                 </div>
                 """
             )
@@ -1917,10 +1997,20 @@ with right_col:
                 )
 
         if resume_preview_b64:
+            hotspots_html = "".join(
+                f'<a class="resume-hotspot" href="{hs["uri"]}" '
+                f'{"target=\"_blank\" rel=\"noopener noreferrer\" " if hs["external"] else ""}'
+                f'title="{hs["title"]}" aria-label="{hs["title"]}" '
+                f'style="left:{hs["left"]:.3f}%;top:{hs["top"]:.3f}%;width:{hs["width"]:.3f}%;height:{hs["height"]:.3f}%;"></a>'
+                for hs in resume_hotspots
+            )
             st.html(
                 f"""
                 <div class="resume-frame fade-in">
-                    <img src="data:image/png;base64,{resume_preview_b64}" class="resume-img" alt="Lohith Sankar S Official Resume" />
+                    <div class="resume-stage">
+                        <img src="data:image/png;base64,{resume_preview_b64}" class="resume-img" alt="Lohith Sankar S Official Resume" />
+                        {hotspots_html}
+                    </div>
                 </div>
                 """
             )
