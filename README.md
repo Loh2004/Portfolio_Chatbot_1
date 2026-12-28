@@ -6,13 +6,12 @@ A warm, editorial, interactive portfolio and resume-grounded AI Digital Twin bui
 
 ## Highlights
 
-- **Interactive Digital Twin (`💬 Digital Twin`)**: Warm first-person conversational Q&A grounded 100% in `Lohith_Sankar_S_Resume.pdf`, with 1-click prompt chips and contextual follow-up suggestions — zero external API latency.
-- **Journey & Credentials (`🧭 Journey & Credentials`)**:
+- **Interactive Digital Twin (`💬 Digital Twin`)**: Warm first-person conversational Q&A grounded in `Lohith_Sankar_S_Resume.pdf`, featuring a sleek **⚡ Inquire via Quick Dropdown** selector and contextual follow-ups — zero external API latency.
+- **Journey & Credentials (`🧭 Journey`)**:
   - **Graduate Apprentice — Software Group (AI)** at **KELTRON (IT Business Group, Thiruvananthapuram)** (`18 Nov 2026 – 17 Nov 2027`)
-  - **Advanced Course in Data Science (200 Hours, Grade: A+)** — **ASAP Kerala × IISER Thiruvananthapuram** (`Cert No: ASAP-IISER/DS-26014`)
-  - **Junior Data Analyst Intern** — **Star City Auto Spare Parts Trading L.L.C (Dubai, UAE)** (`Aug 2026`)
+  - **Advanced Course in Data Science (200 Hours, Grade: A+)** — **ASAP Kerala × IISER Thiruvananthapuram** (`Cert No: ASAP-IISER/DS-26014`, PyTorch capstone at `82.1%` val accuracy)
   - **B.Tech — CSE (Artificial Intelligence)**, Mar Baselios College of Engineering and Technology (Autonomous), Thiruvananthapuram (`2022 – 2026`)
-- **Featured Projects (`🚀 Projects`)**: Filterable gallery covering **ZenGuard** (Published at **ICSAIC-2026**, selected for **MBCET 2026 Tech Exhibition**), **Genei**, **FootLink**, and the **Autonomous Wildlife Sanctuary Tour Guide Vehicle**, each linked directly to the Digital Twin.
+- **Featured Projects (`🚀 Projects`)**: Filterable gallery covering **ZenGuard & Zenbot** (Published at **ICSAIC-2026**, selected for **MBCET 2026 Tech Exhibition**), **Genei**, **FootLink** (`24,000+` players across `65` leagues, `R² = 0.8947`, `<15ms` search), and the **Autonomous Wildlife Sanctuary Tour Guide Vehicle**, each linked directly to the Digital Twin.
 - **Skills & Human Side (`🛠️ Skills & Craft`)**: Categorized technical stack alongside languages spoken and personal creative pursuits.
 - **Live Official Resume (`📄 Resume`)**: Full crisp in-app A4 preview plus instant 1-click PDF download of `Lohith_Sankar_S_Resume.pdf`.
 

@@ -1,11 +1,12 @@
 """
-Structured Resume Knowledge Base & Humanized Conversational Engine for Lohith Sankar S
-Grounded 100% in the latest official resume: Lohith_Sankar_S_Resume.pdf
-Delivers warm, articulate, authentic first-person responses with contextual follow-ups.
+Structured Resume & LinkedIn Knowledge Base + Humanized Conversational Engine
+for Lohith Sankar S.
+Grounded 100% in Lohith_Sankar_S_Resume.pdf and public LinkedIn highlights.
+Strictly keeps internal KELTRON projects private.
 """
 
 import re
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, List
 
 PROFILE_DATA: Dict[str, Any] = {
     "personal": {
@@ -13,8 +14,8 @@ PROFILE_DATA: Dict[str, Any] = {
         "first_name": "Lohith",
         "title": "B.Tech Graduate — Computer Science & Engineering (AI)",
         "current_role": "Graduate Apprentice — Software Group (AI), KELTRON",
-        "current_status": "Graduate Apprentice · SWG (AI) at KELTRON",
-        "headline": "AI & Software Engineer · Graduate Apprentice at KELTRON SWG (AI) · A+ Certified in Data Science (ASAP × IISER TVM)",
+        "current_status": "KELTRON · Software Group (AI)",
+        "headline": "AI & Software Developer Graduate Apprentice at KELTRON (SWG – AI) · A+ Data Science (ASAP × IISER TVM)",
         "location": "Thiruvananthapuram, Kerala, India",
         "short_location": "Thiruvananthapuram, India",
         "phone": "+91 8547111656",
@@ -23,12 +24,18 @@ PROFILE_DATA: Dict[str, Any] = {
         "linkedin_display": "linkedin.com/in/lohith-sankar-s",
         "github": "https://github.com/Loh2004",
         "github_display": "github.com/Loh2004",
+        "portfolio_url": "https://lohithportfoliobotai.streamlit.app",
         "resume_filename": "Lohith_Sankar_S_Resume.pdf",
+        "philosophy": (
+            "I'm someone who likes figuring out how things work — and then building something useful with that "
+            "understanding. I'm drawn to projects where AI meets the real world: not just models on a screen, "
+            "but systems people can actually wear, drive, or rely on."
+        ),
         "summary": (
-            "Computer Science & Engineering (AI) graduate currently serving as a Graduate Apprentice "
-            "in the Software Group (AI) at KELTRON, with an A+ Data Science certification from ASAP Kerala "
-            "& IISER Thiruvananthapuram. I enjoy turning Machine Learning, Generative AI, web technologies, "
-            "and IoT hardware into practical, human-friendly systems."
+            "Computer Science & Engineering (AI) graduate serving as a Graduate Apprentice in the Software Group (AI) "
+            "at KELTRON, with an A+ Data Science certification from ASAP Kerala & IISER Thiruvananthapuram. "
+            "Focused on turning Machine Learning, Generative AI, web technologies, and IoT into practical systems "
+            "that catch problems early, save time, and make everyday tools smarter."
         ),
     },
     "certifications": [
@@ -45,9 +52,12 @@ PROFILE_DATA: Dict[str, Any] = {
             "exact_dates": "27 May 2026 – 17 Oct 2026",
             "issued_date": "09 Dec 2026",
             "cert_no": "ASAP-IISER/DS-26014",
+            "metrics": ["200 Hours", "Grade: A+", "PyTorch Capstone · 82.1% Val Acc", "11 → 6 Feature Pruning"],
             "highlights": (
                 "Completed an intensive 200-hour Data Science program co-delivered by ASAP Kerala and "
-                "the School of Data Science, IISER Thiruvananthapuram, earning the highest A+ distinction."
+                "the School of Data Science, IISER Thiruvananthapuram, earning an A+ grade. Culminated in a "
+                "PyTorch Deep Learning Loan Approval Prediction pipeline (82.1% validation accuracy across 614 "
+                "records with strict leakage prevention and zero accuracy drop when pruning from 11 to 6 features)."
             ),
         }
     ],
@@ -58,8 +68,9 @@ PROFILE_DATA: Dict[str, Any] = {
             "period": "2022 – 2026",
             "score": "CGPA: 6.58",
             "highlights": (
-                "Focused on Machine Learning, Deep Learning, Generative AI, Computer Vision, "
-                "Data Structures, OOP, and IoT interfacing — culminating in a peer-reviewed ICSAIC-2026 publication."
+                "Focused on Machine Learning, Deep Learning, Generative AI, Computer Vision, Data Structures, "
+                "OOP, and IoT interfacing — recognized for academic achievement, authored a 26-page technical "
+                "seminar on 'YOLO and Its Versions', and published ZenGuard at ICSAIC-2026."
             ),
         },
         {
@@ -106,13 +117,13 @@ PROFILE_DATA: Dict[str, Any] = {
             "id": "starcity",
             "role": "Junior Data Analyst Intern",
             "company": "Star City Auto Spare Parts Trading L.L.C",
-            "division": "Business Analytics & Internal AI Tools",
-            "location": "Dubai, UAE (Dubai & India Operations)",
+            "division": "Operational Analytics & Internal Automation",
+            "location": "Dubai, UAE (Cross-Office Operations)",
             "period": "Aug 2026 – 1 month",
-            "badge": "INTERNSHIP",
+            "badge": "PRIOR EXPERIENCE",
             "overview": (
-                "Built an Automotive Quotation Optimization Engine and an in-house AI Copilot (Athena AI), "
-                "supported business analytics and Excel-based reporting across the Dubai and Indian offices, "
+                "Built an Automotive Quotation Optimization Engine and in-house AI Copilot (Athena AI), "
+                "supported business analytics and Excel-based operational reporting across offices, "
                 "and gained working exposure to SAP-based order flows and supplier portals."
             ),
             "tech_stack": [
@@ -126,8 +137,8 @@ PROFILE_DATA: Dict[str, Any] = {
                 "SAP",
             ],
             "contributions": [
-                "Built an Automotive Quotation Optimization Engine & In-House AI Copilot (Athena AI) using Python, Streamlit, Pandas, NumPy, ReportLab, Web Speech API (TTS), and CSS3 Glassmorphism.",
-                "Supported business analytics and Excel-based reporting for the company's operations across its Dubai and Indian offices.",
+                "Built an Automotive Quotation Optimization Engine & In-House AI Copilot (Athena AI) reducing multi-line quotation turnaround with deterministic optimization and automated PDF quotes.",
+                "Supported business analytics and Excel-based reporting for operational tracking across offices.",
                 "Gained working exposure to SAP-based order flow and supplier portals as part of operational analytics.",
             ],
         },
@@ -135,37 +146,35 @@ PROFILE_DATA: Dict[str, Any] = {
     "projects": [
         {
             "id": "zenguard",
-            "name": "ZenGuard — Real-time AI Stress Detection & Management System",
+            "name": "ZenGuard & Zenbot — Real-time AI Stress Detection & Management",
             "short_name": "ZenGuard",
-            "tagline": "Published at ICSAIC-2026 (NICHE) · Selected for MBCET 2026 Tech Exhibition",
+            "tagline": "Published at ICSAIC-2026 (NICHE, Apr 2026) · Selected for MBCET 2026 Tech Exhibition",
             "category": "AI & IoT",
             "category_label": "AI Healthcare & Wearable IoT",
-            "accent": "emerald",
-            "featured": True,
-            "stack": ["Arduino", "Python", "Random Forest", "Flutter", "Firebase", "IoT", "Gemini API"],
+            "metrics": ["ICSAIC-2026 Published", "MBCET 2026 Tech Expo", "Zenbot GenAI Companion"],
+            "stack": ["Arduino", "Python", "Random Forest", "Flutter", "Firebase", "IoT", "Gemini API", "Streamlit"],
             "description": (
-                "A wearable IoT health platform that continuously monitors physiological signals — heart rate, "
-                "Electrodermal Activity (EDA), temperature, and motion — to predict stress in real time via "
-                "Machine Learning, visualized on a Flutter app paired with a Gemini-powered AI chatbot."
+                "A wearable IoT health system that reads heart rate, Electrodermal Activity (EDA), body temperature, "
+                "and motion to flag psychological stress in real time via Machine Learning — paired with a Flutter "
+                "dashboard and upgraded with Zenbot, a Gemini-powered companion offering 3-pillar calming interventions."
             ),
             "key_features": [
                 "Multi-sensor wearable hardware built around Arduino to capture live heart rate, EDA, temperature, and motion.",
-                "Real-time stress prediction pipeline trained with a Scikit-Learn Random Forest classifier.",
-                "Live telemetry streaming and cloud sync powered by Firebase.",
-                "Clean Flutter companion app displaying live stress insights alongside a Gemini API support chatbot.",
+                "Real-time stress prediction pipeline trained with a Scikit-Learn Random Forest classifier and synced via Firebase.",
+                "Mobile companion built with Flutter alongside Zenbot (Gemini API with auto-fallback) delivering physiological breath resets, cognitive reframing, and somatic exercises in text & voice modes.",
+                "Accepted and published in the ICSAIC-2026 (NICHE) conference proceedings and selected for the MBCET 2026 Tech Exhibition.",
             ],
             "publication": "Published at ICSAIC-2026 (NICHE) and selected for the MBCET 2026 Tech Exhibition.",
-            "ask_prompt": "Walk me through ZenGuard",
+            "ask_prompt": "Walk me through ZenGuard & Zenbot",
         },
         {
             "id": "genei",
             "name": "Genei — Autonomous AI Voice Assistant & Cognitive Reasoning Engine",
             "short_name": "Genei",
-            "tagline": "Executive AI Assistant · DeepSeek-R1 & Gemini Reasoning · Native Desktop Control",
+            "tagline": "Dual-Engine Reasoning (DeepSeek-R1 + Gemini) · Grounded PDF Tutor · Native Desktop Control",
             "category": "Generative AI",
             "category_label": "Generative AI & Voice Agents",
-            "accent": "sky",
-            "featured": True,
+            "metrics": ["Dual LLM Core", "PDF RAG Masterclass", "Zero-Latency Neural TTS"],
             "stack": [
                 "Python",
                 "Streamlit",
@@ -176,36 +185,37 @@ PROFILE_DATA: Dict[str, Any] = {
                 "Windows APIs",
             ],
             "description": (
-                "An executive AI voice assistant pairing DeepSeek-R1 and Google Gemini reasoning with a "
-                "ChatGPT-style multi-session memory hub, an automated PDF Document Tutor for grounded Q&A "
+                "An executive AI desktop assistant combining DeepSeek-R1 and Google Gemini reasoning with a "
+                "ChatGPT-style multi-session memory hub, an automated PDF Document Tutor with grounded Q&A "
                 "masterclasses, studio neural voice synthesis, and native Windows desktop automation."
             ),
             "key_features": [
-                "Dual cognitive reasoning engine leveraging DeepSeek-R1 (OpenRouter) and Google Gemini API.",
-                "Multi-session conversational memory hub with dynamic auto-titling for effortless context recall.",
-                "Automated Document Tutor ingesting multi-page PDFs via PyPDF for grounded Q&A masterclasses.",
-                "Zero-latency studio neural voice synthesis via Edge Neural TTS and native Windows automation (Spotify controls, app launchers, Action Center alerts).",
+                "Dual cognitive reasoning engine orchestrating DeepSeek-R1 (OpenRouter) and Google Gemini API with Wikipedia + Gemini knowledge synthesis.",
+                "Multi-session conversational memory hub with dynamic auto-titling for structured long-term context.",
+                "Automated Document Tutor ingesting multi-page PDFs via PyPDF for grounded Q&A and audio-assisted study masterclasses.",
+                "Zero-latency studio neural voice synthesis via Edge Neural TTS plus native Windows automation (Spotify controls, app launchers, Action Center alerts).",
             ],
             "ask_prompt": "How does Genei AI work?",
         },
         {
             "id": "footlink",
-            "name": "FootLink — Football Transfer Market System",
+            "name": "FootLink — AI Football Transfer Intelligence System",
             "short_name": "FootLink",
-            "tagline": "Full-Stack ML Web Platform for Data-Driven Club Recruitment",
+            "tagline": "24,000+ Players · 65 Leagues · Sub-15ms Search · Random Forest Valuation (R² = 0.8947)",
             "category": "Machine Learning",
             "category_label": "Machine Learning & Sports Analytics",
-            "accent": "amber",
-            "featured": False,
-            "stack": ["Python", "Flask", "Random Forest", "Scikit-learn", "Pandas", "HTML/CSS"],
+            "metrics": ["24,000+ Players", "65 Leagues", "R² = 0.8947", "<15ms Search"],
+            "stack": ["Python", "Flask", "Random Forest", "Scikit-learn", "Pandas", "Chart.js", "HTML/CSS"],
             "description": (
-                "A full-stack machine learning web platform that evaluates player statistics and market dynamics "
-                "to recommend optimal football transfers for data-driven club decisions."
+                "A full-stack ML scouting and transfer intelligence platform indexing 24,000+ players across 65 "
+                "leagues with <15ms search latency, fair market value regression (R² = 0.8947), 'Moneyball' "
+                "undervalued bargain discovery, and Cosine Similarity tactical replacement matching."
             ),
             "key_features": [
-                "Structured player data processing and feature engineering pipeline built with Pandas.",
-                "Random Forest predictive modeling in Scikit-learn to estimate fair transfer valuations and fit.",
-                "Interactive Flask web interface enabling clubs to shortlist optimal recruitment targets.",
+                "Indexes 24,000+ football players across 65 leagues with sub-15ms interactive search and filtering.",
+                "Random Forest regression pipeline achieving R² = 0.8947 on fair transfer market value prediction.",
+                "Cosine Similarity replacement finder and 'Moneyball' bargain detector helping clubs identify high-ROI signings.",
+                "Interactive Flask + Chart.js web portal for visual player comparison and data-driven recruitment.",
             ],
             "ask_prompt": "Tell me about FootLink",
         },
@@ -213,21 +223,21 @@ PROFILE_DATA: Dict[str, Any] = {
             "id": "ecoranger",
             "name": "Autonomous Wildlife Sanctuary Tour Guide Vehicle",
             "short_name": "Wildlife Tour Rover",
-            "tagline": "Semi-Autonomous Edge-AI Rover with Real-Time YOLOv8 Detection & Voice Guide",
+            "tagline": "Semi-Autonomous Edge-AI Rover · Real-Time YOLOv8 Detection & Voice Narration",
             "category": "Robotics & CV",
             "category_label": "Robotics, Computer Vision & IoT",
-            "accent": "violet",
-            "featured": False,
+            "metrics": ["YOLOv8 Edge CV", "Raspberry Pi Rover", "26-Page YOLO Seminar"],
             "stack": ["YOLOv8", "Python", "OpenCV", "Raspberry Pi", "IoT", "TTS"],
             "description": (
                 "A semi-autonomous robotic tour guide vehicle built on Raspberry Pi that identifies wildlife "
-                "species in real time using YOLOv8 and OpenCV, automatically narrating voice-assisted "
-                "information to sanctuary visitors."
+                "species in real time using YOLOv8 and OpenCV, delivering synchronized voice-assisted educational "
+                "commentary to sanctuary visitors — backed by an in-depth 26-page academic seminar on YOLO architectures."
             ),
             "key_features": [
                 "Real-time edge computer vision powered by YOLOv8 and OpenCV running directly on Raspberry Pi.",
-                "Hardware-software IoT integration connecting camera feeds, mobility control, and audio playback.",
-                "Automated voice-assisted commentary delivering informative wildlife facts on detection.",
+                "End-to-end hardware-software IoT integration connecting camera feeds, rover mobility, and audio output.",
+                "Automated voice-assisted commentary delivering informative wildlife facts upon species detection.",
+                "Complemented by a 26-page technical seminar report ('YOLO and Its Versions') analyzing real-time detector evolution and accuracy/speed trade-offs.",
             ],
             "ask_prompt": "Tell me about the Wildlife Tour Guide Vehicle",
         },
@@ -238,10 +248,11 @@ PROFILE_DATA: Dict[str, Any] = {
             "Deep Learning",
             "Data Science",
             "Generative AI (LLMs & RAG)",
+            "Computer Vision (YOLOv8)",
             "SQL",
             "Data Structures",
             "OOP Concepts",
-            "Excel",
+            "Excel & Business Analytics",
         ],
         "languages": ["Python", "Java", "C"],
         "web_and_apps": ["Streamlit", "Flask", "HTML/CSS", "JavaScript (React)", "Flutter"],
@@ -279,7 +290,7 @@ PROFILE_DATA: Dict[str, Any] = {
             },
         ],
         "publications": [
-            "ICSAIC-2026 (NICHE): Published research on ZenGuard — Real-time AI Stress Detection & Management System."
+            "ICSAIC-2026 (NICHE, Apr 2026): Published research on ZenGuard — Real-time AI Stress Detection & Management System."
         ],
         "exhibitions": [
             "MBCET 2026 Tech Exhibition: Official showcase selection for ZenGuard."
@@ -305,9 +316,9 @@ def _has_intent(text: str, patterns: List[str]) -> bool:
 
 def get_rule_based_answer(query: str) -> str:
     """
-    Returns a warm, articulate, conversational first-person answer grounded strictly
-    in Lohith Sankar S's updated resume (Lohith_Sankar_S_Resume.pdf).
-    Note: Deliberately does NOT disclose internal KELTRON projects.
+    Returns a warm, articulate, first-person response grounded strictly in
+    Lohith Sankar S's updated resume and public LinkedIn highlights.
+    Internal KELTRON projects remain strictly private.
     """
     q = query.lower().strip()
 
@@ -335,14 +346,14 @@ def get_rule_based_answer(query: str) -> str:
         return (
             "### 🏛️ Graduate Apprentice — Software Group (AI) at KELTRON\n"
             "**Kerala State Electronics Development Corporation Ltd. (KELTRON) — IT Business Group (ITBG), Thiruvananthapuram**  \n"
-            "🗓️ **Apprenticeship Credit Period:** `18 Nov 2026 – 17 Nov 2027 (Present)`\n\n"
+            "🗓️ **Apprenticeship Period:** `18 Nov 2026 – 17 Nov 2027 (Present)`\n\n"
             "Right now, I'm serving a one-year **Graduate Apprenticeship (B.Tech CSE)** under the "
             "Apprentices (Amendment) Act, 1973 in the **Software Group (AI)** — `SWG (AI)` — division "
             "of KELTRON's IT Business Group in Thiruvananthapuram.\n\n"
-            "Day-to-day, I contribute to applied AI and software engineering initiatives within SWG (AI), "
-            "supporting design, development, and testing workflows alongside experienced engineers.\n\n"
-            "*(I keep internal work details private out of respect for organizational guidelines — "
-            "if you'd like to explore my public builds, ask me about **ZenGuard**, **Genei**, **FootLink**, or **Athena AI**!)*"
+            "Within SWG (AI), I contribute to applied AI and software engineering initiatives — supporting "
+            "design, development, and testing workflows while growing alongside a collaborative engineering team.\n\n"
+            "*(I keep internal workplace projects private out of respect for organizational guidelines — "
+            "for my public engineering builds, ask me about **ZenGuard**, **Genei**, **FootLink**, or the **Wildlife Tour Guide Vehicle**!)*"
         )
 
     # 2. ASAP KERALA / IISER THIRUVANANTHAPURAM / DATA SCIENCE CERTIFICATE
@@ -362,27 +373,31 @@ def get_rule_based_answer(query: str) -> str:
             "a plus",
             "grade",
             "26014",
+            "loan approval",
+            "pytorch",
         ],
     ):
         return (
             "### 🏅 Advanced Course in Data Science (200 Hours) — Grade: A+\n"
             "**ASAP Kerala × Indian Institute of Science Education and Research (IISER) Thiruvananthapuram**  \n"
             "🗓️ **Completed:** `27 May 2026 – 17 Oct 2026` &nbsp;|&nbsp; 📜 **Cert No:** `ASAP-IISER/DS-26014`\n\n"
-            "One milestone I'm really proud of is completing the intensive **200-hour Advanced Course in Data Science**, "
-            "conducted by the **Additional Skill Acquisition Programme (ASAP) Kerala** in collaboration with "
-            "**IISER Thiruvananthapuram**.\n\n"
-            "I graduated with an **A+ grade** (certificate issued December 2026). The program sharpened my "
-            "practical foundations across statistical thinking, data pipelines, Machine Learning, and Deep Learning, "
-            "complementing my B.Tech in CSE (AI) and my current role in KELTRON's Software Group (AI)."
+            "I completed this intensive **200-hour Data Science program** conducted by **ASAP Kerala** in collaboration "
+            "with the **School of Data Science, IISER Thiruvananthapuram**, graduating with an **A+ grade**.\n\n"
+            "**Capstone Highlight:** Built a **PyTorch Deep Learning Loan Approval Prediction** pipeline across 614 "
+            "applicant records — reaching **82.1% validation accuracy**, enforcing strict train-only preprocessing to "
+            "prevent data leakage, and proving via feature selection that pruning from `11 → 6` core features preserved "
+            "the exact same score while simplifying the model."
         )
 
     # 3. SPECIFIC PROJECTS & RESEARCH
-    # 3a. ZenGuard
+    # 3a. ZenGuard & Zenbot
     if _has_intent(
         q,
         [
             "zenguard",
             "zen guard",
+            "zenbot",
+            "zen bot",
             "stress",
             "wearable",
             "icsaic",
@@ -396,99 +411,104 @@ def get_rule_based_answer(query: str) -> str:
         ],
     ):
         return (
-            "### 🛡️ ZenGuard — Real-time AI Stress Detection & Management System\n"
-            "**Published at ICSAIC-2026 (NICHE) · Selected for MBCET 2026 Tech Exhibition**\n\n"
-            "**ZenGuard** is close to my heart because it brings AI and hardware together for everyday human well-being. "
-            "Our work was published at **ICSAIC-2026 (NICHE)** and selected for showcase at the **MBCET 2026 Tech Exhibition**.\n\n"
-            "**How it comes together:**\n"
+            "### 🛡️ ZenGuard & Zenbot — Real-time AI Stress Detection & Management\n"
+            "**Published at ICSAIC-2026 (NICHE, Apr 2026) · Selected for MBCET 2026 Tech Exhibition**\n\n"
+            "**ZenGuard** captures why I love AI: building systems people can actually wear and rely on to catch "
+            "problems before they escalate. Our paper was published in the **ICSAIC-2026 (NICHE)** conference "
+            "proceedings and selected for showcase at the **MBCET 2026 Tech Exhibition**.\n\n"
+            "**How it works end-to-end:**\n"
             "1. **Wearable Sensing:** An **Arduino** rig continuously tracks heart rate, Electrodermal Activity (EDA), body temperature, and motion.\n"
-            "2. **ML Stress Prediction:** Live readings feed a **Random Forest** classifier in Python to detect stress states in real time.\n"
-            "3. **Mobile Experience & AI Support:** Telemetry syncs through **Firebase** to a **Flutter** app, complete with a **Gemini API** chatbot to help users unwind when stress spikes.\n\n"
-            "🛠️ **Stack:** `Arduino` · `Python` · `Random Forest` · `Flutter` · `Firebase` · `IoT` · `Gemini API`"
+            "2. **Real-Time ML Prediction:** Sensor streams feed a Python **Random Forest** classifier to flag elevated stress in real time.\n"
+            "3. **Mobile App & Zenbot GenAI Companion:** Live vitals sync through **Firebase** to a **Flutter** app, upgraded with **Zenbot** (powered by **Gemini API** with auto-fallback) offering 3-pillar relief — physiological breath resets, cognitive reframing, and somatic actions — in text & voice modes.\n\n"
+            "🛠️ **Stack:** `Arduino` · `Python` · `Random Forest` · `Flutter` · `Firebase` · `IoT` · `Gemini API` · `Streamlit`"
         )
 
-    # 3b. Star City Auto / Athena AI / Dubai Internship
-    if _has_intent(
-        q,
-        ["star city", "athena", "athena ai", "internship", "intern", "dubai", "quotation", "sap", "spare parts"],
-    ):
+    # 3b. FootLink
+    if _has_intent(q, ["footlink", "foot link", "football", "soccer", "transfer", "market", "player", "scout", "moneyball"]):
         return (
-            "### 🌍 Junior Data Analyst Intern — Star City Auto Spare Parts Trading L.L.C\n"
-            "**Dubai, UAE (Dubai & India Offices) · Aug 2026 (1 month)**\n\n"
-            "Before joining KELTRON, I interned with **Star City Auto Spare Parts Trading L.L.C** in Dubai, "
-            "where I blended business analytics with hands-on AI tool-building:\n\n"
-            "• **Athena AI & Quotation Optimization Engine:** Built an Automotive Quotation Optimization Engine and an in-house AI Copilot (*Athena AI*) using Python, Streamlit, Pandas, NumPy, ReportLab, Web Speech API (TTS), and CSS3 Glassmorphism.\n"
-            "• **Cross-Office Analytics:** Supported business analytics and Excel-based operational reporting across both the Dubai and Indian offices.\n"
-            "• **SAP Exposure:** Gained working exposure to SAP-based order flow and supplier portals as part of operational analytics.\n\n"
-            "🛠️ **Tech Stack:** `Python` · `Streamlit` · `Pandas` · `NumPy` · `ReportLab` · `Web Speech API (TTS)` · `CSS3 Glassmorphism` · `SAP`"
+            "### ⚽ FootLink — AI Football Transfer Intelligence System\n"
+            "**24,000+ Players · 65 Leagues · `<15ms` Search · Random Forest `R² = 0.8947`**\n\n"
+            "**FootLink** brings data-driven scouting to club recruitment — turning raw player performance stats into fast, actionable decisions:\n\n"
+            "• **Scale & Speed:** Indexes **24,000+ players across 65 leagues** with sub-`15ms` interactive search.\n"
+            "• **Fair Market Valuation:** Ensemble **Random Forest** regression achieving **`R² = 0.8947`** to spot undervalued 'Moneyball' bargains.\n"
+            "• **Tactical Replacement Finder:** Uses **Cosine Similarity** across statistical profiles to recommend like-for-like replacements.\n"
+            "• **Visual Web Portal:** Built with **Python**, **Flask**, **Scikit-learn**, **Pandas**, and **Chart.js**.\n\n"
+            "🛠️ **Stack:** `Python` · `Flask` · `Random Forest` · `Scikit-learn` · `Pandas` · `Chart.js` · `HTML/CSS`"
         )
 
-    # 3c. General Work Experience (BOTH KELTRON + Star City Auto)
-    if _has_intent(q, ["experience", "work experience", "career", "journey", "work history", "job", "roles"]):
-        return (
-            "### 💼 My Professional Experience\n\n"
-            "1. **🏛️ Graduate Apprentice — Software Group (AI)** *(Current)*  \n"
-            "   **KELTRON — IT Business Group (ITBG), Thiruvananthapuram** · `18 Nov 2026 – 17 Nov 2027 (Present)`  \n"
-            "   Serving a one-year Graduate Apprenticeship (B.Tech CSE) under the Apprentices (Amendment) Act, 1973 in SWG (AI), contributing to applied AI and software engineering design, development, and testing workflows.\n\n"
-            "2. **🌍 Junior Data Analyst Intern**  \n"
-            "   **Star City Auto Spare Parts Trading L.L.C (Dubai, UAE)** · `Aug 2026 – 1 month`  \n"
-            "   Built an Automotive Quotation Optimization Engine & In-House AI Copilot (**Athena AI**), supported cross-office Excel business analytics across Dubai & India, and worked around SAP-based order flow and supplier portals.\n\n"
-            "Plus, I earned an **A+ grade** in the 200-hour **Advanced Course in Data Science** from **ASAP Kerala & IISER Thiruvananthapuram** (`May – Oct 2026`)."
-        )
-
-    # 3d. Genei
+    # 3c. Genei
     if _has_intent(
         q,
         ["genei", "jarvis", "voice", "voice assistant", "deepseek", "cognitive", "document tutor", "desktop automation", "spotify"],
     ):
         return (
             "### ⚡ Genei — Autonomous AI Voice Assistant & Cognitive Reasoning Engine\n\n"
-            "**Genei** started from a simple question: *what if a desktop AI assistant actually reasoned deeply, taught you from your own PDFs, spoke naturally, and controlled your computer seamlessly?*\n\n"
-            "**What I built into Genei:**\n"
-            "• **Dual Reasoning Brain:** Powered by **DeepSeek-R1 (OpenRouter)** and **Google Gemini API**.\n"
-            "• **Multi-Session Memory Hub:** ChatGPT-style conversation management with dynamic auto-titling.\n"
-            "• **Document Tutor:** Multi-page PDF ingestion via **PyPDF** for grounded Q&A masterclasses.\n"
-            "• **Zero-Latency Neural Voice & Desktop Control:** Studio neural speech via **Edge Neural TTS**, plus native **Windows API** integration for Spotify playback, app launchers, and scheduled Action Center alerts.\n\n"
+            "**Genei** is an executive desktop AI assistant designed to pair deep reasoning with grounded study workflows and native OS automation:\n\n"
+            "• **Dual Reasoning Core:** Combines **DeepSeek-R1 (OpenRouter)** and **Google Gemini API** with Wikipedia + Gemini knowledge synthesis.\n"
+            "• **Multi-Session Memory Hub:** ChatGPT-style conversation hub with dynamic auto-titling.\n"
+            "• **Grounded Document Tutor (PDF RAG):** Ingests multi-page PDFs via **PyPDF** for grounded Q&A and audio-assisted masterclasses.\n"
+            "• **Studio Neural Voice & Desktop Control:** Zero-latency **Edge Neural TTS** plus native **Windows APIs** for Spotify controls, app launchers, and scheduled Action Center alerts.\n\n"
             "🛠️ **Stack:** `Python` · `Streamlit` · `DeepSeek-R1` · `Gemini API` · `PyPDF` · `Edge Neural TTS` · `Windows APIs`"
         )
 
-    # 3e. FootLink
-    if _has_intent(q, ["footlink", "foot link", "football", "soccer", "transfer", "market", "player", "scout"]):
-        return (
-            "### ⚽ FootLink — Football Transfer Market System\n\n"
-            "**FootLink** is a full-stack ML web platform built to help football clubs make smarter, data-driven recruitment calls.\n\n"
-            "Using **Pandas** and **Scikit-learn (Random Forest)** behind a clean **Flask** and HTML/CSS web interface, "
-            "it analyzes player metrics to recommend optimal transfer targets matched to a club's goals.\n\n"
-            "🛠️ **Stack:** `Python` · `Flask` · `Random Forest` · `Scikit-learn` · `Pandas` · `HTML/CSS`"
-        )
-
-    # 3f. Autonomous Wildlife Sanctuary Tour Guide Vehicle / EcoRanger
+    # 3d. Wildlife Sanctuary Tour Guide Vehicle / YOLO Seminar
     if _has_intent(
         q,
-        ["ecoranger", "eco ranger", "wildlife", "sanctuary", "tour guide", "vehicle", "rover", "yolo", "yolov8", "raspberry", "animal"],
+        ["ecoranger", "eco ranger", "wildlife", "sanctuary", "tour guide", "vehicle", "rover", "yolo", "yolov8", "raspberry", "animal", "seminar"],
     ):
         return (
             "### 🚙 Autonomous Wildlife Sanctuary Tour Guide Vehicle\n\n"
-            "A semi-autonomous robotic guide built to make wildlife sanctuaries more informative and interactive without disrupting nature.\n\n"
-            "Running **YOLOv8** and **OpenCV** directly on a **Raspberry Pi**, the vehicle detects animals in real time "
-            "and triggers voice-assisted **TTS** narration so visitors learn about species the moment they appear.\n\n"
+            "A semi-autonomous robotic guide rover engineered to identify wildlife in real time and enrich ecotourism with live voice narration:\n\n"
+            "• **Edge Computer Vision:** Runs **YOLOv8** and **OpenCV** directly on a **Raspberry Pi** to recognize animals on the move.\n"
+            "• **Voice-Assisted Narration:** Automatically delivers species facts via **TTS** the moment an animal enters view.\n"
+            "• **Deep Technical Foundation:** Paired with my 26-page academic seminar report, *'YOLO and Its Versions'*, examining real-time CNN/YOLO architectural evolution and speed-vs-accuracy trade-offs.\n\n"
             "🛠️ **Stack:** `YOLOv8` · `Python` · `OpenCV` · `Raspberry Pi` · `IoT` · `TTS`"
         )
 
-    # 4. GENERAL PROJECTS OVERVIEW (Strictly the 4 resume projects — no Keltron projects)
-    if _has_intent(q, ["project", "projects", "portfolio", "built", "build", "worked on", "creations", "applications"]):
+    # 3e. Star City Auto / Athena AI / Aloch (Accurate when explicitly asked, without front-page hyping)
+    if _has_intent(
+        q,
+        ["star city", "athena", "athena ai", "aloch", "internship", "intern", "dubai", "quotation", "sap", "spare parts"],
+    ):
         return (
-            "### 🚀 Featured Projects\n\n"
-            "Here are the four flagship builds highlighted on my resume:\n\n"
-            "1. **🛡️ ZenGuard** — Wearable AI stress detection & management system (`Arduino`, `Random Forest`, `Flutter`, `Firebase`, `Gemini API`). *Published at ICSAIC-2026 & selected for MBCET 2026 Tech Exhibition.*\n"
-            "2. **⚡ Genei** — Autonomous AI voice assistant & cognitive reasoning engine (`DeepSeek-R1`, `Gemini API`, `PyPDF`, `Edge Neural TTS`, `Windows APIs`).\n"
-            "3. **⚽ FootLink** — Full-stack ML web platform recommending optimal football transfers (`Python`, `Flask`, `Random Forest`, `Scikit-learn`, `Pandas`).\n"
-            "4. **🚙 Autonomous Wildlife Sanctuary Tour Guide Vehicle** — Semi-autonomous rover with real-time `YOLOv8` & `OpenCV` animal identification on `Raspberry Pi` plus voice narration.\n\n"
-            "*(I also built **Athena AI** & an Automotive Quotation Optimization Engine during my Dubai internship at Star City Auto!)*  \n"
-            "Curious about the architecture behind any of these? Just ask!"
+            "### 🏢 Junior Data Analyst Intern — Star City Auto Spare Parts Trading L.L.C\n"
+            "**Aug 2026 · 1 month**\n\n"
+            "During my 1-month data analytics internship with **Star City Auto Spare Parts Trading L.L.C**, I focused on "
+            "operational analytics and internal quotation automation:\n\n"
+            "• **Quotation Optimization Engine & Athena AI:** Built an internal quotation engine and AI copilot using Python, Streamlit, Pandas, NumPy, ReportLab, Web Speech API (TTS), and CSS3 Glassmorphism — dramatically cutting manual quotation turnaround with deterministic optimization and instant PDF quotes.\n"
+            "• **Operational Reporting:** Supported business analytics and Excel-based operational reporting across offices.\n"
+            "• **Enterprise Workflow Exposure:** Gained working exposure to SAP-based order flow and supplier portals.\n\n"
+            "🛠️ **Tech Stack:** `Python` · `Streamlit` · `Pandas` · `NumPy` · `ReportLab` · `Web Speech API (TTS)` · `CSS3 Glassmorphism` · `SAP`"
         )
 
-    # 5. TECHNICAL SKILLS & STACK
+    # 3f. General Experience
+    if _has_intent(q, ["experience", "work experience", "career", "journey", "work history", "job", "roles"]):
+        return (
+            "### 💼 Professional Experience & Training\n\n"
+            "1. **🏛️ Graduate Apprentice — Software Group (AI)** *(Current)*  \n"
+            "   **KELTRON — IT Business Group (ITBG), Thiruvananthapuram** · `18 Nov 2026 – 17 Nov 2027 (Present)`  \n"
+            "   One-year Graduate Apprenticeship (B.Tech CSE) under the Apprentices (Amendment) Act, 1973 in SWG (AI), supporting applied AI and software engineering design, development, and testing workflows.\n\n"
+            "2. **🏅 Advanced Course in Data Science (200 Hours, Grade: A+)**  \n"
+            "   **ASAP Kerala × IISER Thiruvananthapuram** · `27 May 2026 – 17 Oct 2026` (`Cert No: ASAP-IISER/DS-26014`)  \n"
+            "   Intensive Data Science certification culminating in a PyTorch Deep Learning capstone (`82.1%` validation accuracy).\n\n"
+            "3. **📊 Junior Data Analyst Intern**  \n"
+            "   **Star City Auto Spare Parts Trading L.L.C** · `Aug 2026 – 1 month`  \n"
+            "   Built an Automotive Quotation Optimization Engine & In-House AI Copilot (*Athena AI*), supported Excel-based analytics reporting, and gained exposure to SAP order flows."
+        )
+
+    # 4. GENERAL PROJECTS OVERVIEW (Strictly public resume builds — no internal KELTRON projects)
+    if _has_intent(q, ["project", "projects", "portfolio", "built", "build", "worked on", "creations", "applications"]):
+        return (
+            "### 🚀 Featured Engineering Projects\n\n"
+            "I love projects where AI steps off the screen and becomes something people can wear, drive, or rely on:\n\n"
+            "1. **🛡️ ZenGuard & Zenbot** — Wearable real-time AI stress detection (`Arduino`, `Random Forest`, `Flutter`, `Firebase`, `Gemini API`). *Published at ICSAIC-2026 & MBCET 2026 Tech Exhibition.*\n"
+            "2. **⚡ Genei** — Executive AI voice assistant & cognitive reasoning engine (`DeepSeek-R1`, `Gemini API`, `PyPDF` Document Tutor, `Edge Neural TTS`, `Windows APIs`).\n"
+            "3. **⚽ FootLink** — Football transfer intelligence platform indexing **24,000+ players across 65 leagues** (`<15ms` search, Random Forest `R² = 0.8947`, Cosine Similarity replacement finder).\n"
+            "4. **🚙 Autonomous Wildlife Sanctuary Tour Guide Vehicle** — Semi-autonomous `Raspberry Pi` rover running real-time `YOLOv8` & `OpenCV` animal detection with live voice narration.\n\n"
+            "Pick any project from the dropdown or switch to the **🚀 Projects** tab to explore the full architecture!"
+        )
+
+    # 5. SKILLS
     if _has_intent(
         q,
         [
@@ -511,51 +531,70 @@ def get_rule_based_answer(query: str) -> str:
         ],
     ):
         return (
-            "### 🛠️ My Technical Toolbelt\n\n"
-            "• **Fundamentals:** Machine Learning, Deep Learning, Data Science, Generative AI (LLMs & RAG), SQL, Data Structures, OOP Concepts, Excel\n"
-            "• **Languages:** Python, Java, C\n"
+            "### 🛠️ Technical Toolbelt\n\n"
+            "• **AI, Data & Fundamentals:** Machine Learning, Deep Learning, Data Science, Generative AI (LLMs & RAG), Computer Vision (YOLOv8), SQL, Data Structures, OOP Concepts, Excel & Business Analytics\n"
+            "• **Programming Languages:** Python, Java, C\n"
             "• **Web & App:** Streamlit, Flask, HTML/CSS, JavaScript (React), Flutter\n"
             "• **Databases:** MySQL, MongoDB\n"
             "• **Hardware & Creative:** IoT Interfacing (Arduino, Raspberry Pi), GUI Development, 2D Animation\n"
-            "• **Soft Skills:** Teamwork, Problem-Solving, Adaptability\n\n"
-            "My **A+ grade** in the 200-hour ASAP Kerala × IISER Thiruvananthapuram Data Science course also gave me deep hands-on rigor in ML workflows and evaluation."
+            "• **Soft Skills:** Teamwork, Problem-Solving, Adaptability"
         )
 
-    # 6. EDUCATION & ACADEMICS
+    # 6. EDUCATION & CREDENTIALS
     if _has_intent(
         q,
         ["education", "college", "degree", "university", "mbcet", "school", "cgpa", "btech", "b.tech", "study", "studied", "academics", "marks", "grades", "graduate"],
     ):
         return (
-            "### 🎓 Education & Credentials\n\n"
+            "### 🎓 Education, Credentials & Recognition\n\n"
             "• **B.Tech — CSE (Artificial Intelligence)** (`2022 – 2026`)  \n"
-            "  *Mar Baselios College of Engineering and Technology (Autonomous), Thiruvananthapuram* · **CGPA: 6.58**\n\n"
+            "  *Mar Baselios College of Engineering and Technology (Autonomous), Thiruvananthapuram* · **CGPA: 6.58**  \n"
+            "  Recognized for academic achievement; published ZenGuard at **ICSAIC-2026 (NICHE)** and authored a 26-page seminar on *YOLO and Its Versions*.\n\n"
             "• **Advanced Course in Data Science (200 Hours)** (`May 2026 – Oct 2026`)  \n"
             "  *ASAP Kerala × IISER Thiruvananthapuram* · **Grade: A+** (`Cert No: ASAP-IISER/DS-26014`)\n\n"
             "• **12th Standard (CBSE) — 2022** · *Dr GR Public School, Neyyattinkara* · **CGPA: 7.12**\n"
             "• **10th Standard (CBSE) — 2020** · *Dr GR Public School, Neyyattinkara* · **CGPA: 8.08**"
         )
 
-    # 7. RESUME & CV DOWNLOAD
+    # 7. RESUME
     if _has_intent(q, ["resume", "cv", "download", "pdf", "file", "document"]):
         return (
-            "### 📄 Latest Official Resume\n\n"
-            "My updated resume (`Lohith_Sankar_S_Resume.pdf`) is built right into this portfolio:\n\n"
-            "• Click **Download Resume (PDF)** in the left profile panel or the hero header for an instant copy.\n"
-            "• Switch to the **📄 Resume** tab above to preview the full formatted A4 page right here in the app.\n\n"
-            "It includes my current **KELTRON SWG (AI)** apprenticeship (`18 Nov 2026 – 17 Nov 2027`), "
-            "my **ASAP Kerala × IISER Thiruvananthapuram A+ Data Science** certification, my Dubai internship, "
-            "published research, and projects."
+            "### 📄 Official Resume\n\n"
+            "You can view and download my latest resume (`Lohith_Sankar_S_Resume.pdf`) right here:\n\n"
+            "• Click **Download Official Resume (PDF)** in the left panel or hero header for an instant copy.\n"
+            "• Open the **📄 Resume** tab above to preview the full formatted A4 page directly in-app.\n\n"
+            "It reflects my current **KELTRON SWG (AI)** apprenticeship (`18 Nov 2026 – 17 Nov 2027`), "
+            "**ASAP Kerala × IISER TVM A+ Data Science** certification, published research, projects, and academics."
         )
 
-    # 8. CONTACT & SOCIALS
-    if _has_intent(
+    # 8. COMBINED HOBBIES & CONTACT OR INDIVIDUAL
+    has_hobby = _has_intent(
+        q,
+        ["hobby", "hobbies", "interest", "interests", "sketch", "sketching", "sing", "singing", "cook", "cooking", "gaming", "game", "languages known", "free time", "outside work", "beyond coding"],
+    )
+    has_contact = _has_intent(
         q,
         ["contact", "email", "phone", "number", "reach", "call", "message", "github", "linkedin", "hire", "talk", "touch", "location", "connect"],
-    ):
+    )
+
+    if has_hobby and has_contact:
+        return (
+            "### 🎨 Beyond Coding & How to Reach Me\n\n"
+            "**When I step away from the keyboard:**  \n"
+            "• **✏️ Pencil Sketching** · **🎙️ Singing** · **🎮 Gaming** · **🍳 Cooking** · **🔬 AI Researching**  \n"
+            "• **🗣️ Languages:** Malayalam (native), English (fluent), Hindi (conversational)\n\n"
+            "**Let's connect:**  \n"
+            "• **Email:** [crlohithsankar@gmail.com](mailto:crlohithsankar@gmail.com)  \n"
+            "• **Phone:** `+91 8547111656`  \n"
+            "• **LinkedIn:** [linkedin.com/in/lohith-sankar-s](https://linkedin.com/in/lohith-sankar-s-676043285)  \n"
+            "• **GitHub:** [github.com/Loh2004](https://github.com/Loh2004)  \n"
+            "• **Location:** Thiruvananthapuram, Kerala, India"
+        )
+
+    if has_contact:
         return (
             "### 📫 Let's Connect!\n\n"
-            "I'd love to hear from you — whether it's about AI engineering, software craft, or an interesting idea worth exploring:\n\n"
+            "Always up for a conversation about AI, data, or the next interesting problem worth solving:\n\n"
             "• **Email:** [crlohithsankar@gmail.com](mailto:crlohithsankar@gmail.com)\n"
             "• **Phone:** `+91 8547111656`\n"
             "• **LinkedIn:** [linkedin.com/in/lohith-sankar-s](https://linkedin.com/in/lohith-sankar-s-676043285)\n"
@@ -563,67 +602,63 @@ def get_rule_based_answer(query: str) -> str:
             "• **Based in:** Thiruvananthapuram, Kerala, India"
         )
 
-    # 9. HOBBIES & HUMAN SIDE
-    if _has_intent(
-        q,
-        ["hobby", "hobbies", "interest", "interests", "sketch", "sketching", "sing", "singing", "cook", "cooking", "gaming", "game", "languages known", "free time", "outside work", "fun"],
-    ):
+    if has_hobby:
         return (
             "### 🎨 Beyond the Keyboard\n\n"
-            "When I step away from models and editors, here's what keeps me grounded and inspired:\n\n"
-            "• **✏️ Pencil Sketching:** Slowing down to capture portraits and shading on paper.\n"
-            "• **🎙️ Singing:** Always humming or exploring music across genres.\n"
+            "Outside AI and software engineering, here's what keeps me grounded and creative:\n\n"
+            "• **✏️ Pencil Sketching:** Slowing down to capture portraits and detail on paper.\n"
+            "• **🎙️ Singing:** Exploring melodies and unwinding with music.\n"
             "• **🎮 Gaming:** Diving into story-driven and tactical games.\n"
-            "• **🍳 Cooking:** Trying out new recipes and tweaking ingredients until they click.\n"
-            "• **🔬 Researching:** Reading up on new AI ideas just for the joy of understanding how they work.\n\n"
-            "🗣️ **Languages I speak:** Malayalam (native), English, and Hindi."
+            "• **🍳 Cooking:** Trying out new recipes and iterating until the flavors click.\n"
+            "• **🔬 Researching:** Following new AI papers and practical engineering ideas.\n\n"
+            "🗣️ **Languages:** Malayalam (native), English (fluent), and Hindi."
         )
 
-    # 10. SELF INTRODUCTION / BIO
+    # 9. SELF INTRODUCTION / BIO / PHILOSOPHY
     if _has_intent(
         q,
-        ["who is lohith", "who are you", "about yourself", "tell me about yourself", "introduce yourself", "about you", "bio", "summary", "background", "who are u"],
+        ["who is lohith", "who are you", "about yourself", "tell me about yourself", "introduce yourself", "about you", "bio", "summary", "background", "who are u", "philosophy", "story"],
     ):
         return (
-            "Hey! I'm **Lohith Sankar S** — a B.Tech **Computer Science & Engineering (AI)** graduate from "
-            "Mar Baselios College of Engineering and Technology (MBCET), Thiruvananthapuram.\n\n"
-            "🏛️ Right now, I'm serving as a **Graduate Apprentice in the Software Group (AI)** at **KELTRON** "
-            "(IT Business Group, `18 Nov 2026 – 17 Nov 2027`), right after completing an intensive 200-hour "
-            "**Advanced Course in Data Science** with an **A+ grade** from **ASAP Kerala & IISER Thiruvananthapuram**.\n\n"
-            "💡 What excites me most is building complete, human-useful systems — whether that's a published wearable "
-            "stress monitor (**ZenGuard**), an executive voice copilot (**Genei**), an enterprise quotation assistant "
-            "built in Dubai (**Athena AI**), or a real-time wildlife guide rover.\n\n"
-            "And off the clock? Pencil sketching, singing, cooking, gaming, and chasing down interesting research!"
+            "### 👋 Hey, I'm Lohith Sankar S\n\n"
+            "I'm someone who likes figuring out how things work — and then building something useful with that understanding.\n\n"
+            "🎓 I'm a **B.Tech Computer Science & Engineering (AI)** graduate from **MBCET, Thiruvananthapuram** (`2022–2026`). "
+            "Along the way, I found myself pulled toward projects where AI meets the real world — not just models on a screen, "
+            "but systems people can actually wear (**ZenGuard**, published at ICSAIC-2026), drive (an autonomous **YOLOv8** wildlife tour guide rover), "
+            "or rely on (**Genei** voice assistant & **FootLink** scouting engine).\n\n"
+            "🏛️ Right now, I'm serving as a **Graduate Apprentice in KELTRON's Software Group (AI)** (`18 Nov 2026 – 17 Nov 2027`), "
+            "after earning an **A+ grade** in the 200-hour **Advanced Course in Data Science** from **ASAP Kerala & IISER Thiruvananthapuram**.\n\n"
+            "What I care about isn't just knowing machine learning — it's using it where it actually matters: catching a problem "
+            "before it becomes one, saving someone time, or making a system a little smarter than it was yesterday."
         )
 
-    # 11. GREETINGS
+    # 10. GREETINGS
     if _has_intent(
         q,
         ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "greetings", "sup", "wassup", "howdy", "namaste"],
     ):
         return (
             "Hey there — welcome in! 👋\n\n"
-            "I'm **Lohith's interactive portfolio twin**. I'm a B.Tech CSE (AI) graduate currently serving in "
-            "**KELTRON's Software Group (AI)** and freshly certified with an **A+ in Data Science** from "
+            "I'm **Lohith's interactive portfolio twin**. I'm a B.Tech CSE (AI) graduate serving in "
+            "**KELTRON's Software Group (AI)** with an **A+ Data Science certification** from "
             "**ASAP Kerala × IISER Thiruvananthapuram**.\n\n"
-            "Ask me anything about my journey — like my current apprenticeship, my IISER certification, "
-            "published research (**ZenGuard**), **Genei**, my Dubai internship, or what I love doing outside tech!"
+            "Pick any topic from the **Quick Inquiry Dropdown** above or ask me directly about my work at KELTRON, "
+            "my IISER Data Science A+ capstone, **ZenGuard**, **Genei**, **FootLink**, or my engineering toolbelt!"
         )
 
-    # 12. GRACEFUL HUMAN FALLBACK
+    # 11. GRACEFUL FALLBACK
     return (
-        "Thanks for asking! 😊 I stay strictly grounded in Lohith's verified resume so every answer you get is accurate.\n\n"
-        "Here are a few things I can tell you right away:\n"
-        "• My current role in **KELTRON's Software Group (AI)** (`Nov 2026 – Nov 2027`)\n"
-        "• My **A+ Data Science certification** from **ASAP Kerala & IISER Thiruvananthapuram**\n"
-        "• My published research (**ZenGuard**) and builds (**Genei**, **FootLink**, **Wildlife Tour Rover**)\n"
-        "• My Dubai internship & **Athena AI**, my **skills**, **education**, or **contact details**\n\n"
-        "Pick any quick prompt above or ask in your own words!"
+        "Thanks for asking! 😊 I stay strictly grounded in Lohith's verified resume and public highlights so every answer is accurate.\n\n"
+        "You can select a question from the **⚡ Inquire via Quick Dropdown** above, or ask me about:\n"
+        "• My current role in **KELTRON's Software Group (AI)** (`18 Nov 2026 – 17 Nov 2027`)\n"
+        "• My **ASAP Kerala × IISER TVM Data Science (200 hrs, A+)** certification & PyTorch capstone\n"
+        "• My published research (**ZenGuard & Zenbot**) and builds (**Genei**, **FootLink**, **Wildlife Tour Rover**)\n"
+        "• My **technical skills**, **education**, **hobbies**, or **contact details**"
     )
 
 
 def get_followup_suggestions(last_query: str) -> List[str]:
-    """Returns 3 crisp contextual follow-up prompts that never clip on laptop widths."""
+    """Returns 3 crisp contextual follow-ups without spotlighting prior short internships."""
     q = (last_query or "").lower()
     if _has_intent(q, ["keltron", "swg", "apprentice", "experience", "work"]):
         return [
@@ -631,23 +666,23 @@ def get_followup_suggestions(last_query: str) -> List[str]:
             "Walk me through ZenGuard",
             "Core tech stack",
         ]
-    if _has_intent(q, ["iiser", "asap", "certificate", "data science"]):
+    if _has_intent(q, ["iiser", "asap", "certificate", "data science", "pytorch"]):
         return [
             "Role at KELTRON SWG (AI)",
-            "Dubai internship & Athena AI",
+            "Tell me about FootLink",
             "How does Genei AI work?",
         ]
-    if _has_intent(q, ["zenguard", "genei", "footlink", "wildlife", "ecoranger", "project"]):
+    if _has_intent(q, ["zenguard", "zenbot", "genei", "footlink", "wildlife", "ecoranger", "project"]):
         return [
             "Role at KELTRON SWG (AI)",
+            "IISER Data Science A+",
             "Core tech stack",
-            "Hobbies beyond coding",
         ]
     if _has_intent(q, ["contact", "resume", "cv", "hire"]):
         return [
             "Who is Lohith?",
             "Role at KELTRON SWG (AI)",
-            "IISER Data Science A+",
+            "Walk me through ZenGuard",
         ]
     return [
         "Role at KELTRON SWG (AI)",

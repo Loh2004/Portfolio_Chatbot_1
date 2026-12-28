@@ -1143,6 +1143,76 @@ div[data-testid="stDownloadButton"] > button p {{
     font-weight: 800 !important;
 }}
 
+/* Quick Inquiry Dropdown Card & Selectbox (Midnight Blue + Light Blue) */
+div[data-testid="stVerticalBlockBorderWrapper"] {{
+    background: var(--surface) !important;
+    border: 1.5px solid var(--border-bright) !important;
+    border-radius: 18px !important;
+    padding: 14px 18px 16px 18px !important;
+    margin-bottom: 14px !important;
+    box-shadow: var(--shadow) !important;
+}}
+
+.dropdown-label {{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sky);
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}}
+
+div[data-baseweb="select"] > div {{
+    background-color: var(--surface-2) !important;
+    border: 1.5px solid var(--border-bright) !important;
+    border-radius: 12px !important;
+    color: var(--text) !important;
+    min-height: 46px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}}
+
+div[data-baseweb="select"] > div:hover,
+div[data-baseweb="select"] > div:focus-within {{
+    border-color: var(--sky) !important;
+    box-shadow: 0 0 0 3px var(--sky-soft) !important;
+}}
+
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] input {{
+    color: var(--text) !important;
+    font-size: 0.93rem !important;
+    font-weight: 600 !important;
+}}
+
+div[data-baseweb="select"] svg {{
+    fill: var(--sky) !important;
+    color: var(--sky) !important;
+}}
+
+ul[role="listbox"] {{
+    background-color: var(--surface) !important;
+    border: 1.5px solid var(--border-bright) !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+}}
+
+li[role="option"] {{
+    color: var(--text) !important;
+    font-size: 0.91rem !important;
+    font-weight: 500 !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+}}
+
+li[role="option"]:hover,
+li[aria-selected="true"] {{
+    background-color: var(--sky-soft) !important;
+    color: var(--sky) !important;
+    font-weight: 700 !important;
+}}
+
 /* Chat Messages */
 [data-testid="stChatMessage"] {{
     background: {T["chat_bot_bg"]} !important;
@@ -1463,7 +1533,7 @@ with right_col:
                 <div class="section-head">
                     <div class="section-kicker">INTERACTIVE PORTFOLIO CONVERSATION</div>
                     <h2 class="section-title">Chat with Lohith's Digital Twin</h2>
-                    <p class="section-desc">Warm, resume-grounded first-person answers — tap any prompt below or ask in your own words.</p>
+                    <p class="section-desc">Warm, resume-grounded first-person answers — pick an inquiry from the dropdown or ask in your own words.</p>
                 </div>
                 """
             )
@@ -1472,6 +1542,54 @@ with right_col:
                 if st.button("✨ Clear Chat", key="clear_chat_btn", width="stretch"):
                     st.session_state.chat_history = []
                     st.rerun()
+
+        # Sleek Quick Inquiry Dropdown Card (user-preferred UX)
+        faq_options = [
+            "--- Choose a question to ask immediately, or type below ---",
+            "👋 Who is Lohith? (Story & Engineering Philosophy)",
+            "🏛️ What do you do at KELTRON SWG (AI)?",
+            "🏅 Tell me about your ASAP Kerala × IISER TVM Data Science (A+)",
+            "🛡️ Walk me through ZenGuard & Zenbot (ICSAIC-2026 Publication)",
+            "⚡ How does Genei AI Voice Assistant work?",
+            "⚽ Tell me about FootLink (24,000+ Players · R² = 0.8947)",
+            "🚙 Tell me about the Autonomous Wildlife Tour Guide Vehicle",
+            "💻 What is your complete technical skill set?",
+            "🎓 Education, Credentials & Research Recognition",
+            "🎨 Beyond Coding — Hobbies, Languages & Contact",
+            "📄 How can I view or download your official resume?",
+        ]
+
+        faq_query_map = {
+            "👋 Who is Lohith? (Story & Engineering Philosophy)": "Who is Lohith?",
+            "🏛️ What do you do at KELTRON SWG (AI)?": "What do you do at KELTRON?",
+            "🏅 Tell me about your ASAP Kerala × IISER TVM Data Science (A+)": "Tell me about your IISER Data Science A+ certificate",
+            "🛡️ Walk me through ZenGuard & Zenbot (ICSAIC-2026 Publication)": "Walk me through ZenGuard & Zenbot",
+            "⚡ How does Genei AI Voice Assistant work?": "How does Genei AI work?",
+            "⚽ Tell me about FootLink (24,000+ Players · R² = 0.8947)": "Tell me about FootLink",
+            "🚙 Tell me about the Autonomous Wildlife Tour Guide Vehicle": "Tell me about the Wildlife Tour Guide Vehicle",
+            "💻 What is your complete technical skill set?": "What is your complete technical skill set?",
+            "🎓 Education, Credentials & Research Recognition": "Tell me about your education and credentials",
+            "🎨 Beyond Coding — Hobbies, Languages & Contact": "What are your hobbies and how can I contact you?",
+            "📄 How can I view or download your official resume?": "How can I download your official resume?",
+        }
+
+        def _on_faq_change() -> None:
+            sel = st.session_state.get("quick_inquiry_select")
+            if sel and not sel.startswith("---"):
+                mapped_q = faq_query_map.get(sel, sel)
+                if not st.session_state.chat_history or st.session_state.chat_history[-1].get("content") != mapped_q:
+                    _ask_twin(mapped_q)
+                st.session_state.quick_inquiry_select = faq_options[0]
+
+        with st.container(border=True):
+            st.html('<div class="dropdown-label">⚡ Inquire via Quick Dropdown</div>')
+            st.selectbox(
+                "Inquire via Quick Dropdown",
+                faq_options,
+                key="quick_inquiry_select",
+                on_change=_on_faq_change,
+                label_visibility="collapsed",
+            )
 
         twin_av = (
             f'<img src="data:image/png;base64,{profile_b64}" class="twin-av" alt="Lohith" />'
@@ -1485,50 +1603,22 @@ with right_col:
                     {twin_av}
                     <div>
                         <div class="twin-title">Hello! 👋 <span>I'm Lohith's AI Portfolio Digital Twin.</span></div>
-                        <div class="twin-sub">100% grounded in Lohith_Sankar_S_Resume.pdf &middot; Instant &amp; accurate</div>
+                        <div class="twin-sub">Grounded in Lohith_Sankar_S_Resume.pdf &middot; Instant &amp; accurate</div>
                     </div>
                 </div>
                 <p class="twin-body">
-                    I'm a Computer Science &amp; Engineering (AI) graduate currently serving as a
-                    <strong>Graduate Apprentice in KELTRON's Software Group (AI)</strong>, with an
-                    <strong>A+ Data Science certification from ASAP Kerala &amp; IISER Thiruvananthapuram</strong>.
-                    Ask me about my current role, certification, published research (<strong>ZenGuard</strong>),
-                    <strong>Genei</strong>, my Dubai internship, or what I love doing outside tech!
+                    I'm someone who likes figuring out how things work — and then building something useful with that understanding.
+                    Currently serving as a <strong>Graduate Apprentice in KELTRON's Software Group (AI)</strong> with an
+                    <strong>A+ Data Science certification from ASAP Kerala &amp; IISER Thiruvananthapuram</strong>,
+                    I love turning AI into systems people can actually wear, drive, or rely on.<br><br>
+                    Pick a question from the <strong>Quick Dropdown</strong> above or type your own question below!
                 </p>
             </div>
             """
         )
 
-        # Quick Prompt Chips — 2 clean rows of 4 short labels (zero cramped wrapping)
-        quick_prompts = [
-            ("👋 About Lohith", "Who is Lohith?"),
-            ("🏛️ KELTRON SWG (AI)", "What do you do at KELTRON?"),
-            ("🏅 IISER A+ Cert", "Tell me about your IISER Data Science A+"),
-            ("🛡️ ZenGuard Paper", "Walk me through ZenGuard"),
-            ("⚡ Genei Voice AI", "How does Genei AI work?"),
-            ("🌍 Dubai Internship", "Tell me about your Dubai internship and Athena AI"),
-            ("🛠️ Tech Stack", "What is your core tech stack?"),
-            ("🎨 Beyond Coding", "What are your hobbies and interests?"),
-        ]
-
-        row1 = st.columns(4, gap="small")
-        for i in range(4):
-            label, q_text = quick_prompts[i]
-            with row1[i]:
-                if st.button(label, key=f"qp_{i}", width="stretch"):
-                    _ask_twin(q_text)
-                    st.rerun()
-
-        row2 = st.columns(4, gap="small")
-        for i in range(4, 8):
-            label, q_text = quick_prompts[i]
-            with row2[i - 4]:
-                if st.button(label, key=f"qp_{i}", width="stretch"):
-                    _ask_twin(q_text)
-                    st.rerun()
-
         if st.session_state.chat_history:
-            st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
+            st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
             for msg in st.session_state.chat_history:
                 av = profile_path if (msg["role"] == "assistant" and profile_path) else ("🤖" if msg["role"] == "assistant" else "👤")
                 with st.chat_message(msg["role"], avatar=av):
@@ -1564,7 +1654,7 @@ with right_col:
             <div class="section-head fade-in">
                 <div class="section-kicker">EXPERIENCE, CERTIFICATIONS &amp; ACADEMICS</div>
                 <h2 class="section-title">Journey &amp; Credentials</h2>
-                <p class="section-desc">Experience at KELTRON SWG (AI) and Star City Auto (Dubai), ASAP Kerala &times; IISER TVM A+ certification, research, and academics.</p>
+                <p class="section-desc">Apprenticeship in KELTRON SWG (AI), ASAP Kerala &times; IISER TVM A+ certification, prior analytics work, research, and academics.</p>
             </div>
             """
         )
@@ -1599,6 +1689,9 @@ with right_col:
             )
 
         for cert in PROFILE_DATA["certifications"]:
+            cert_metrics = "".join(
+                f'<span class="tech-tag">{m}</span>' for m in cert.get("metrics", [])
+            )
             st.html(
                 f"""
                 <div class="timeline-row fade-in">
@@ -1613,7 +1706,8 @@ with right_col:
                             </div>
                             <span class="pill sky">🗓️ {cert["exact_dates"]}</span>
                         </div>
-                        <p style="color:var(--text-body);font-size:0.92rem;line-height:1.65;margin:8px 0 0 0;">{cert["highlights"]}</p>
+                        <div class="tech-wrap">{cert_metrics}</div>
+                        <p style="color:var(--text-body);font-size:0.92rem;line-height:1.65;margin:6px 0 0 0;">{cert["highlights"]}</p>
                     </div>
                 </div>
                 """
@@ -1695,6 +1789,9 @@ with right_col:
 
         for proj in visible_projects:
             tags_html = "".join(f'<span class="tech-tag">{s}</span>' for s in proj["stack"])
+            metrics_html = "".join(
+                f'<span class="pill emerald">{m}</span>' for m in proj.get("metrics", [])
+            )
             feats_html = "".join(f"<li>{f}</li>" for f in proj["key_features"])
             pub_badge = (
                 '<span class="pill violet">🏆 Published &middot; ICSAIC-2026</span>'
@@ -1708,6 +1805,7 @@ with right_col:
                     <div style="margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
                         <span class="pill sky">{proj["category_label"]}</span>
                         {pub_badge}
+                        {metrics_html}
                     </div>
                     <h3 class="card-role" style="font-size:1.28rem;">{proj["name"]}</h3>
                     <div class="card-org" style="margin-bottom:10px;">{proj["tagline"]}</div>
