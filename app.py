@@ -420,30 +420,24 @@ header[data-testid="stHeader"] {{
 
 .brand-row {{
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 11px;
-    margin-bottom: 18px;
-}}
-
-.brand-star {{
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+    text-align: center;
+    margin-bottom: 16px;
 }}
 
 .brand-name {{
-    font-size: 1.12rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: var(--text);
     line-height: 1.2;
 }}
 
 .brand-sub {{
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--muted);
-    margin-top: 2px;
+    margin-top: 3px;
     line-height: 1.25;
 }}
 
@@ -1360,20 +1354,6 @@ p_info = PROFILE_DATA["personal"]
 # LEFT COLUMN — SIGNATURE MIDNIGHT BLUE PROFILE PANEL WITH LOGOS
 # ==================================================================
 with left_col:
-    neon_star_uri = _svg_data_uri(
-        """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-            <defs>
-                <linearGradient id="neonStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#a855f7" />
-                    <stop offset="50%" stop-color="#6366f1" />
-                    <stop offset="100%" stop-color="#38bdf8" />
-                </linearGradient>
-            </defs>
-            <path d="M50 0 C50 32 68 50 100 50 C68 50 50 68 50 100 C50 68 32 50 0 50 C32 50 50 32 50 0 Z" fill="url(#neonStarGrad)" />
-        </svg>"""
-    )
-    neon_star_html = f'<img src="{neon_star_uri}" class="brand-star" alt="Brand Emblem" />'
-
     icon_color = "#38bdf8" if is_dark else "#0284c7"
     mail_uri = _svg_data_uri(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{icon_color}"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
@@ -1424,11 +1404,8 @@ with left_col:
         f"""
         <div class="sidebar-card fade-in">
             <div class="brand-row">
-                {neon_star_html}
-                <div>
-                    <div class="brand-name">{p_info["name"]}</div>
-                    <div class="brand-sub">B.Tech CSE (Artificial Intelligence)</div>
-                </div>
+                <div class="brand-name">{p_info["name"]}</div>
+                <div class="brand-sub">B.Tech CSE (Artificial Intelligence)</div>
             </div>
 
             <div class="avatar-wrap">{avatar_html}</div>
@@ -1619,7 +1596,7 @@ with right_col:
             )
         with head_c2:
             if st.session_state.chat_history:
-                if st.button("✨ Clear Chat", key="clear_chat_btn", width="stretch"):
+                if st.button("🗑️ Clear Chat", key="clear_chat_btn", width="stretch"):
                     st.session_state.chat_history = []
                     st.rerun()
 
